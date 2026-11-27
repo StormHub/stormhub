@@ -17,7 +17,7 @@ Load two 5 KB skills on turn 2 of a 30-turn chat, and you resend 10 KB across 28
 
 ## Baseline: skills on the agent
 
-All code below comes from the [shopping assistant sample](https://github.com/StormHub/stormhub/tree/main/resources/2026-11-26) (`skill-content-approaches` branch), which exposes `catalog-search` and `pricing` skills over MCP and maps three agents to AG-UI endpoints (`/chat`, `/chat/worker`, and `/chat/ephemeral`). Because AG-UI clients resend full history on every request while DevUI stores history server-side, any fix has to operate on outbound messages rather than a server-side `ChatHistoryProvider`.
+All code below comes from the [shopping assistant sample](https://github.com/StormHub/stormhub/tree/main/resources/2026-11-26), which exposes `catalog-search` and `pricing` skills over MCP and maps three agents to AG-UI endpoints (`/chat`, `/chat/worker`, and `/chat/ephemeral`). Because AG-UI clients resend full history on every request while DevUI stores history server-side, any fix has to operate on outbound messages rather than a server-side `ChatHistoryProvider`.
 
 In the baseline `/chat` setup, attaching `AgentSkillsProvider` directly to the main agent leaves every loaded skill and reference file in the conversation history:
 
