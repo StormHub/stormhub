@@ -5,6 +5,10 @@ date: 2026-11-26
 tags: [ "AI", "Agent", "Skills" ]
 ---
 
+# {{title}}
+
+*{{date | readableDate }}*
+
 In Microsoft Agent Framework (.NET), `AgentSkillsProvider` loads skills via `load_skill` and `read_skill_resource` as standard tool results. `ChatHistoryProvider` persists those results like any other message, meaning loaded skills get resent on every subsequent turn.
 
 Load two 5 KB skills on turn 2 of a 30-turn chat, and you resend 10 KB across 28 extra turns while crowding the active conversation. Since Agent Framework has no built-in way to expire skill outputs, you have two practical fixes: isolate skills in a **subagent** or **truncate** old skill outputs before each model call.
